@@ -2,6 +2,8 @@
 
 arc-cut is an agent skill for making short films from still photos on a Mac. It matches curved edges across shots so the subject changes while the curve stays in place.
 
+[Install in Codex](#install-in-codex) · [Film credits](examples/venice/credits.md)
+
 ## Three cuts of Venice
 
 > Use $arc-cut to make a short travel film about Venice.
@@ -12,26 +14,15 @@ Each agent chose its own photos and wrote the code for the animation. We transla
 
 https://github.com/user-attachments/assets/7cfb1760-0f52-4c14-9bc4-3d6dd7042fdb
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 **Astra High** · 8 s
 
 https://github.com/user-attachments/assets/98fad4ed-32c4-4340-9165-62e8fbeb1394
-
-</td>
-<td width="50%" valign="top">
 
 **Neon XHigh** · 8.2 s
 
 https://github.com/user-attachments/assets/be87d306-f88e-4520-b60a-ecbac0865367
 
-</td>
-</tr>
-</table>
-
-[Film credits and image sources](examples/venice/credits.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+The three films are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [image sources and credits](examples/venice/credits.md).
 
 ## Install in Codex
 
