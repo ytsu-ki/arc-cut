@@ -1,0 +1,4 @@
+interface:
+  display_name: "弧剪 · Arc Cut"
+  short_description: "给几张带弧度的照片，由 AI 设计跨镜变化、补齐材质和动画并出片"
+  default_prompt: "用 $arc-cut 把这些照片做成 Claude Opus 5.5 那种弧度匹配短片，缺的镜头你来设计。"
