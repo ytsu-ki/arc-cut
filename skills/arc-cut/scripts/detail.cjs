@@ -25,7 +25,7 @@ function detail(plan,e,dir,movie){
       if(a<X-.1||b<Y-.1||c>X+A+.1||f>Y+B+.1){cropped++;first??=i}
       if(selected.has(i))samples.push({name:d.name,i,box:[a/W,b/H,c/W,f/H]})
     }
-    if(cropped)issues.push(d.name+' 从 F'+first+' 起有 '+cropped+'/'+(d.hi-d.lo)+' 帧越界。保留识别区并重排取景')
+    if(cropped)issues.push(d.name+' leaves the frame at F'+first+' in '+cropped+'/'+(d.hi-d.lo)+' frames. Reframe the shot to preserve this detail.')
   }
   if(!samples.length)return {ok:true,issues,checked:0,samples}
   const file=movie?'detail-decoded':'detail',cw=270,ch=Math.round(h*cw/w)
@@ -33,7 +33,7 @@ function detail(plan,e,dir,movie){
   if(movie){
     const sel=samples.map(s=>'eq(n\\,'+s.i+')').join('+')
     const r=spawnSync('ffmpeg',['-v','error','-xerror','-i',movie,'-vf','select='+sel+',scale='+w+':'+h,'-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','-'],{maxBuffer:w*h*4*samples.length+65536})
-    ok(r.status===0&&r.stdout.length===w*h*4*samples.length,'细节复核解码失败')
+    ok(r.status===0&&r.stdout.length===w*h*4*samples.length,'Could not decode the detail checks.')
     raw=r.stdout
   }
   const page=createCanvas(3*(cw+6)+6,Math.ceil(samples.length/3)*(ch+28)+6),g=page.getContext('2d')
@@ -58,7 +58,7 @@ function detail(plan,e,dir,movie){
       }
       const sd=Math.sqrt(Math.max(0,p*n-m*m)),sd2=Math.sqrt(Math.max(0,q*n-v*v))
       s.correlation=sd/n<20?null:round((n*r-m*v)/Math.max(1,sd*sd2))
-      if(s.correlation!==null&&s.correlation<.22)issues.push(s.name+' F'+s.i+' 与原图结构差异大，复看是否被遮住或移位')
+      if(s.correlation!==null&&s.correlation<.22)issues.push(s.name+' F'+s.i+' differs from the photo. Check for an obstruction or shift.')
     }
     s.box=s.box.map(round)
   }
@@ -102,8 +102,8 @@ function framing(plan,e,dir,[W,H]){
     const span=Math.round(W/peak),ratio=round(peak)
     const over2=longest?{first:last-longest+1,last,seconds:round(longest/plan.fps)}:null
     g.fillStyle='#eeeeea'
-    g.fillText((j+1)+'   F'+frame+'    '+span+' px  →  '+W+' px  ×'+ratio,x,y+327,279)
-    if(over2){g.fillStyle='#f9c173';g.fillText('>2×   F'+over2.first+'–'+last+'    '+over2.seconds+' s',x,y+345,278)}
+    g.fillText((j+1)+'   F'+frame+'    '+span+' px to '+W+' px  ×'+ratio,x,y+327,279)
+    if(over2){g.fillStyle='#f9c173';g.fillText('>2×   F'+over2.first+' to '+last+'    '+over2.seconds+' s',x,y+345,278)}
     return {subject:s.subject,frame,sourceSpan:span,outputWidth:W,magnification:ratio,over2}
   })
   fs.writeFileSync(path.join(dir,'crop.jpg'),page.toBuffer('image/jpeg',97),{flag:'wx'})

@@ -81,7 +81,7 @@ function check(plan,e,folder,movie,sparse=false){
   if(movie){
     const sel=(sparse?ids.map((_,j)=>j):ids).map(i=>'eq(n\\,'+i+')').join('+')
     const r=spawnSync('ffmpeg',['-nostdin','-v','error','-xerror','-i',movie,'-vf','select='+sel+',scale='+w+':'+h+':flags=lanczos','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','-'],{maxBuffer:w*h*4*ids.length+65536})
-    ok(!r.status&&!r.error&&r.stdout.length===w*h*4*ids.length,'解码切点失败 '+String(r.stderr||r.error||''))
+    ok(!r.status&&!r.error&&r.stdout.length===w*h*4*ids.length,'Could not decode the cut frames. '+String(r.stderr||r.error||''))
     raw=r.stdout
   }
   const cw=W>H?372:256,ch=Math.round(cw*H/W)
@@ -111,19 +111,19 @@ function check(plan,e,folder,movie,sparse=false){
     if(reason)reasons.push(reason)
     for(const frame of [a,b]){
       if(frame.support.coverage<.70||frame.support.contrastRatio<1.5)
-        reasons.push(frame.name+' 的连续轮廓不突出。沿真实边缘重新取点或替换素材，不能用纹理凑点')
+        reasons.push(frame.name+' has no clear continuous outline. Sample the real edge or replace the photo.')
     }
-    if(Math.max(...drift)>.032||Math.max(...delta)>.028||rms>.015)reasons.push('轮廓错位，检查取点、跨度和画框边界')
-    if(gaps.length<Math.max(3,Math.ceil(u*.7)))reasons.push('可见实边不足，复看原图或换掉弱边缘镜头')
-    if(gaps.length&&(quant(gaps,.5)>.012||quant(gaps,.9)>.025))reasons.push('实际边缘跳动，重标轮廓或换构图')
+    if(Math.max(...drift)>.032||Math.max(...delta)>.028||rms>.015)reasons.push('The outlines miss each other. Check the sample points, span and crop.')
+    if(gaps.length<Math.max(3,Math.ceil(u*.7)))reasons.push('Too little of the edge is visible. Check the original or replace the shot.')
+    if(gaps.length&&(quant(gaps,.5)>.012||quant(gaps,.9)>.025))reasons.push('The edge jumps. Mark the outline again or change the crop.')
     if(!movie&&!reasons.length){
       const [left,right]=arcs
       const ratio=left.bend/right.bend
       const caution=[]
-      if(Math.abs(ratio-1)>.105)caution.push((ratio>1?a:b).name+' 相对更弯，收窄其采样或换图')
-      if(gaps.length<.85*u||Math.min(left.span,right.span)<.63)caution.push('两端点或有效跨度余量小，检查翼端的断口和反差')
-      if(Math.abs(left.apexY-right.apexY)>.01)caution.push('弧顶高度接近容差，复看主边')
-      if(caution.length)e.notes.add('F'+cut+' 编码后可能失配。'+caution.join('。'))
+      if(Math.abs(ratio-1)>.105)caution.push((ratio>1?a:b).name+' curves more sharply. Sample a narrower section or choose another photo')
+      if(gaps.length<.85*u||Math.min(left.span,right.span)<.63)caution.push('The ends of the arc have little margin. Check for gaps and low contrast')
+      if(Math.abs(left.apexY-right.apexY)>.01)caution.push('The peak is near the tolerance limit. Inspect the main edge')
+      if(caution.length)e.notes.add('F'+cut+' may have shifted after encoding. '+caution.join('. '))
     }
     const y=4+j*(ch+30)
     for(const [i,k] of [a,b].entries())g.drawImage(k.c,4+i*(cw+4),y,cw,ch)

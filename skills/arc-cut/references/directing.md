@@ -1,24 +1,27 @@
-# 小图看形，原速看剪
+# Choosing the cuts
 
-## 从本次照片发现尺度
+## Find a change of scale
 
-两三张实拍弧是好起点。眯眼找最先看见的边，弧顶和两侧都要在画内。多条平行边注意内外圈。其他照片可只供纹理、光色与动作依据。放大后糊成色块的局部放弃微距用法。
+Start with two or three photos that have a clear curved edge. Look at small thumbnails. Which edge do you see first? Keep its peak and both sides in the frame. When several rims run parallel, pick one and follow it. Other photos can supply texture, color or a reference for motion. Skip a close-up if the detail blurs at the final size.
 
-先配最出人意料的一剪。把两张裁到**同一条弧、同样大的画框**。一眼凭什么认出它有多大？保住一处能估量大小的细节，如毛边相对纤维的粗细、远处一个熟悉的轮廓。能看见尺度依据，再让下一镜推翻它。只放大纹理、把远景裁光、同一类零件换型号都可能看着一样近。
+Start with the most surprising pair of shots. **Match the arc at the same frame size.** What tells you how big the first object is? Keep a clue, such as the width of a frayed edge beside a single fiber or a familiar outline in the distance. Cut to a subject that changes that estimate. Cropping out the surroundings can make a distant scene look like another close-up.
 
-由两个独有细节各想一种变化。换个题材仍说得通、只改配色或效果名的舍去。选遮字仍看得出联系的一种。别让一个小物件在各镜游走，也别靠把完整场景塞进物体里制造惊喜。
+Pick two details specific to this album. Think of a different change for each. Discard ideas that would work unchanged for another subject. A new color or effect name alone changes little. Hide the text and check that the connection still reads. Avoid sending a small object across every shot or hiding a whole scene inside another object.
 
-把每组字下面的无字小图排成一行。**最远的尺度差、最不同的光和触感，在相邻哪两格出现？** 若整行只见同样距离的一类东西，把最相似的一镜换成与它有具体联系的另一种物质。优先在开头几剪就建立反差，中段再打开一次。允许有意的同类连剪，只要它在酝酿可见的变化。不同款产品不说成同款，意象与真实地点、性能分清。未经授权不外传照片或启动计费生成。
+Line up the frames for each phrase without text. Find the adjacent pair with the biggest difference in size, texture or light. If the whole row looks like similar objects at the same distance, replace the most repetitive shot. Find another material that shares a visible detail with its neighbor. Aim for a strong contrast early and another in the middle. A run of similar shots works if it sets up a visible change.
 
-## 控制时间
+Distinguish product models. Explain any invented geography or visual effects that might imply real product behavior. Get permission before sending photos elsewhere or starting a paid job.
 
-先排最难的连续五秒。以 25 fps 计，参考片出字附近五秒有 15 个镜头片段，多数各 8–11 帧。先试约 12–16 段。长短随动作，几张短暂静帧能给一次有分量的运动留空间。
+## Set the pace
 
-- **一句话慢读，换物不停。** 通常拆成三组，中文每组先试二到四字，各自读过数种材料。字底贴弧留缝，整句共同长大。读不完就缩句或跨过更多镜头。
-- 拿掉两端等候、重复展示和运镜折返。动作来不及做完，带到下一种材料里继续。正文一镜独占近两秒，先只留最有用的部分。同图拆段或闪一帧不算增加变化。材料不足就做短。
+Edit the hardest five seconds first. At 25 frames per second, five seconds around the first words in the reference film contain parts of 15 shots. Most last 8 to 11 frames. Try 12 to 16 shots in that window and adjust for the action. A few still frames can make a single movement stand out.
 
-## 首尾少做一件事
+Keep cutting while the viewer reads. Try splitting one sentence into three phrases. For Chinese, start with two to four characters per phrase. Hold each phrase across several materials. Leave a small gap between the type and the arc. Grow the type across the sentence. If a phrase passes too quickly, shorten it or hold it over more cuts.
 
-- **开头**　第一帧就让边缘成立。只留一处能猜尺度的线索和一处强反差。关掉字和效果，缩小能否一眼读出弧？减掉抢眼的杂物，别用连闪、震屏、快速变焦弥补。
-- **封面**　正文挑两张单独成立又不说破结果的无字帧。与去字落版比主体位置、大小、明暗重心和空间层次，至少两处明显不同。
-- **落版**　把最精彩的结果给署名前一镜。沿同一弧让细节、反差或动作退下，只留下与前镜有来历的余光或质地，让名字先被读到。按真实留白排字，读完就收。遮住名字看小图，若还能当独立海报或看出完整插画、边框、重复图案、第二个主角，试删掉它们再并排选。勿靠放大片名压过背景。没有规定的底色、字位或退场动效。
+Trim pauses, repeated views and camera reversals. Let an unfinished action continue in another material. When a shot takes almost two seconds of the main sequence, try keeping only the decisive moment. Splitting one photo into several shots or flashing a frame adds little variety. Shorten the film if you run out of material.
+
+## Open and close
+
+- **Opening.** Show the edge on the first frame. Keep one clue to scale and one strong contrast. Hide the words and effects. If the eye goes elsewhere at thumbnail size, remove the distraction. Avoid sudden zooms, flashes and camera shake.
+- **Cover.** Pick two frames from the main sequence that work without text and leave the outcome open. Compare each with the closing frame without its title. Look for at least two clear differences in subject position, size, light distribution or depth.
+- **Closing title.** Show the result one shot before the title. Keep the arc and let the detail, contrast or motion subside. Carry over just enough light or texture to connect the shots. Put the name where the picture leaves room. End when the viewer has read it. Hide the name and look at a thumbnail. If the picture still looks like a poster, try removing the illustration, border, repeated pattern or second subject. Compare both versions before making the type larger. Choose the background, position and exit for this film.

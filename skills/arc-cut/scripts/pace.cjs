@@ -9,10 +9,10 @@ function pace(p){
  const core=shots.filter(q=>q.start<end&&q.stop>start)
  const n=core.length,holds=shots.filter(q=>q.start<stop&&q.stop>cue&&q.n>18)
  const notes=[]
- if(end-start>=100&&n<Math.ceil((end-start)/11))notes.push('正文 F'+start+'–'+(end-1)+' 只有 '+n+' 段。先去等候和折返，缺材料就缩片。')
- if(holds.length)notes.push('正文长镜 '+holds.map(q=>(q.s+1)+' 镜 '+q.n+'f').join('、')+'，检查是否挤占换物时间')
- if(p.frames.length-stop>60)notes.push('落版超过 2.4 秒，复核读完后是否还在等')
- if(p.end!==undefined&&shots.filter(q=>q.start<25).length>3)notes.push('首秒已超过三段，检查辨认时间')
+ if(end-start>=100&&n<Math.ceil((end-start)/11))notes.push('Frames '+start+' to '+(end-1)+' contain only '+n+' shot fragments. Remove pauses and zoom reversals. Shorten the film if needed.')
+ if(holds.length)notes.push('Check the long holds in shots '+holds.map(q=>(q.s+1)+' at '+q.n+'f').join(', ')+'. Do they crowd out changes of subject?')
+ if(p.frames.length-stop>60)notes.push('The closing title lasts over 2.4 seconds. Check whether the shot holds after the viewer finishes reading.')
+ if(p.end!==undefined&&shots.filter(q=>q.start<25).length>3)notes.push('The first second has more than three shots. Check that the viewer can recognize the subject.')
  return {range:[start,end],segments:n,holds:holds.map(q=>q.s+1),notes}
 }
 function marks(q){
@@ -57,8 +57,8 @@ function scan(p,evidence,frame,c,out){
   if(risk||returns||info.holds.includes(q.s+1))rows.push(row)
  }
  const drift=tests.filter(q=>q.risk).map(q=>q.shot),repeats=tests.filter(q=>q.returns).map(q=>q.shot)
- if(drift.length)p.notes.push('镜内弧线需复核 '+drift.join('、')+'，看 flow 的中间帧')
- if(repeats.length)p.notes.push('首尾相近、中途大幅换景 '+repeats.join('、')+'，检查运镜是否折返')
+ if(drift.length)p.notes.push('Check the arc within shots '+drift.join(', ')+'. Inspect the middle frames in flow.')
+ if(repeats.length)p.notes.push('The first and last frames look alike despite a large change in shots '+repeats.join(', ')+'. Check for a zoom reversal.')
  for(let i=0;i<rows.length;i+=10){
   const set=rows.slice(i,i+10),o=createCanvas(1210,set.length*163),g=o.getContext('2d')
   g.fillStyle='#171716';g.fillRect(0,0,o.width,o.height)

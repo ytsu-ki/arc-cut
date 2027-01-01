@@ -6,7 +6,7 @@ const [mode,input,output]=process.argv.slice(2)
 function run(exe,args){
   const r=cp.spawnSync(exe,args,{encoding:'utf8',maxBuffer:32*1024*1024})
   if(r.error)throw r.error
-  ok(!r.status,r.stderr.slice(-500)||exe+' 出错')
+  ok(!r.status,r.stderr.slice(-500)||exe+' failed.')
   return r.stdout
 }
 function save(file,canvas){
@@ -17,8 +17,8 @@ function files(folder){
     .map(f=>f.name).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))
 }
 async function inspect(folder,file){
-  const list=files(folder);ok(list.length,'这个目录没有 JPG、PNG 或 WebP')
-  ok(list.length<=80,'请按每批不超过 80 张拆分查看，避免占用过多内存')
+  const list=files(folder);ok(list.length,'This directory contains no JPG, PNG or WebP files.')
+  ok(list.length<=80,'Limit each batch to 80 photos to reduce memory use.')
   const cols=Math.min(3,list.length),canvas=createCanvas(cols*398,Math.ceil(list.length/cols)*260),g=canvas.getContext('2d')
   g.fillStyle='#181918';g.fillRect(0,0,canvas.width,canvas.height)
   g.font='16px sans-serif';g.fillStyle='#f6f6f6'
@@ -35,9 +35,9 @@ async function inspect(folder,file){
 }
 // Sample the photograph rather than asking the uploader for pixel coordinates.
 async function probe(file,axis,positions,span){
-  ok(axis==='x'||axis==='y','probe 图片 x 或 y 固定位置列表 搜索起点,终点')
+  ok(axis==='x'||axis==='y','probe IMAGE x|y POSITIONS START,END')
   const at=String(positions).split(',').map(Number),[lo,hi]=String(span).split(',').map(Number)
-  ok(at.length&&at.every(x=>x>0&&x<1)&&lo>=0&&hi>lo&&hi<=1,'请用 0 到 1 的相对坐标')
+  ok(at.length&&at.every(x=>x>0&&x<1)&&lo>=0&&hi>lo&&hi<=1,'Use coordinates between 0 and 1.')
   const im=await openPhoto(file),k=Math.min(1,1440/Math.max(im.width,im.height))
   const w=Math.round(k*im.width),h=Math.round(k*im.height),g=createCanvas(w,h).getContext('2d')
   g.drawImage(im,0,0,w,h)
@@ -66,8 +66,8 @@ async function probe(file,axis,positions,span){
 function verify(movie,plan,out){
   const data=JSON.parse(run('ffprobe',['-v','error','-show_entries','stream=codec_name,width,height,avg_frame_rate,duration:frame=best_effort_timestamp_time','-of','json',movie]))
   const s=data.streams[0],frames=data.frames
-  ok(data.streams.length===1&&s.codec_name==='h264'&&s.width===plan.size[0]&&s.height===plan.size[1],'编码规格不符')
-  ok(frames.length===Math.round(plan.duration*plan.fps)&&frames.every((f,i)=>Math.abs(Number(f.best_effort_timestamp_time)-i/plan.fps)<.00003),'帧数或帧时刻异常')
+  ok(data.streams.length===1&&s.codec_name==='h264'&&s.width===plan.size[0]&&s.height===plan.size[1],'The video format differs from the edit.')
+  ok(frames.length===Math.round(plan.duration*plan.fps)&&frames.every((f,i)=>Math.abs(Number(f.best_effort_timestamp_time)-i/plan.fps)<.00003),'The frame count or timestamps differ from the edit.')
   const ids=plan.inspect
   const cols=plan.size[0]<plan.size[1]?5:3
   const sel=ids.map(i=>'eq(n\\,'+i+')').join('+')
@@ -89,44 +89,44 @@ async function movie(plan,engine,file,samples){
       if(!p.stdin.write(Buffer.from(c.data())))await once(p.stdin,'drain')
     }
   }finally{p.stdin.end()}
-  ok((await closed)[0]===0&&!broken,'编码中断')
+  ok((await closed)[0]===0&&!broken,'Encoding stopped early.')
 }
 async function main(){
 
   if(mode==='doctor'){
     console.log(process.version,GlobalFonts.families.length,'fonts')
     for(const exe of ['ffmpeg','ffprobe'])console.log(run(exe,['-version']).split('\n')[0].split(' Copyright')[0])
-    ok(run('ffmpeg',['-hide_banner','-encoders']).includes('libx264'),'FFmpeg 缺少 libx264')
+    ok(run('ffmpeg',['-hide_banner','-encoders']).includes('libx264'),'FFmpeg lacks the libx264 encoder.')
     const tools=process.platform==='darwin'&&cp.spawnSync('xcrun',['--find','clang++']).status===0
-    console.log('OK · 基础工具就绪。'+(tools?'已找到 clang++，用 board 实测 Metal。':'逐镜 Metal 路径需要 macOS 与 clang++。'))
+    console.log('The basic tools are ready. '+(tools?'Found clang++. Run board to test Metal.':'Metal rendering requires macOS and clang++.'))
     return
   }
   if(mode==='fonts'){console.log(GlobalFonts.families.map(x=>x.family).sort().join('\n'));return}
   if(mode==='join'){
     const [dest,...parts]=process.argv.slice(3)
-    ok(parts.length>=2&&!fs.existsSync(dest),'join 新索引.json 甲/pool.json 乙/pool.json ...')
+    ok(parts.length>=2&&!fs.existsSync(dest),'join NEW.json A/pool.json B/pool.json ...')
     const merged={candidates:[],fail:[]}
     for(const part of parts){
       const src=JSON.parse(fs.readFileSync(part))
       merged.ratio??=src.ratio;merged.target??=src.target
-      ok(Math.abs(merged.ratio-src.ratio)<1e-6&&JSON.stringify(merged.target)===JSON.stringify(src.target),'跨批须共用一条基准弧，先重新 scout')
+      ok(Math.abs(merged.ratio-src.ratio)<1e-6&&JSON.stringify(merged.target)===JSON.stringify(src.target),'Run scout again with the same reference arc for every batch.')
       const shift=merged.candidates.length
       for(const s of src.candidates)merged.candidates.push({...s,id:s.id+shift,file:path.relative(path.dirname(path.resolve(dest)),path.resolve(path.dirname(part),s.file))})
       merged.fail.push(...src.fail)
-      console.log(part,'原编号 +',shift)
+      console.log(part,'Add this offset to the original IDs',shift)
     }
     fs.writeFileSync(dest,JSON.stringify(merged,null,2),{flag:'wx'});return
   }
   if(mode==='scout'){
     const sag=Number(process.argv[5]||.0635)
-    ok(sag>=.045&&sag<=.105,'弧高应在 .045 到 .105 之间')
+    ok(sag>=.045&&sag<=.105,'Use an arc height between 0.045 and 0.105.')
     return require('./scout.cjs')(input,output,files(input),16/9,sag,.496)
   }
   if(mode==='probe')return probe(input,output,process.argv[5],process.argv[6])
   if(mode==='pace'&&input)return require('./cut.cjs')(input,null,mode)
   if(mode==='inspect')return inspect(input,output)
-  ok(input&&output&&['board','sample','proof','render'].includes(mode),'film.cjs doctor | fonts | inspect 图目录 索引.jpg | scout 图目录 选图目录 [弧高] | join 索引.json A/pool.json B/pool.json | pace 剪辑.json | board、sample、proof、render 剪辑.json 新目录')
-  ok(!fs.existsSync(output),'请换新目录')
+  ok(input&&output&&['board','sample','proof','render'].includes(mode),'film.cjs doctor | fonts | inspect PHOTOS INDEX.jpg | scout PHOTOS POOL [SAG] | join INDEX.json A/pool.json B/pool.json | pace CUT.json | board, sample, proof or render CUT.json NEW_DIR')
+  ok(!fs.existsSync(output),'Choose a new output directory.')
   if(Object.hasOwn(JSON.parse(fs.readFileSync(input,"utf8")),"shots"))return require("./cut.cjs")(input,output,mode)
   const plan=require('./opus.cjs')(input,mode)
   const {prepare}=require('./match.cjs'),{check}=require('./check.cjs'),detail=require('./detail.cjs')
@@ -144,7 +144,7 @@ async function main(){
   }
   function pass(test){
     record()
-    ok(test.ok,test.pairs.filter(c=>c.reasons.length).map(c=>c.before+' → '+c.after+' '+c.reasons.join(' ')).join('\n')+'。换取景，实弧未通过。')
+    ok(test.ok,test.pairs.filter(c=>c.reasons.length).map(c=>c.before+' to '+c.after+' '+c.reasons.join(' ')).join('\n')+'. The edges do not match. Adjust the crop.')
   }
   // The sheet uses one scale, order and typography. The clean plate is retained for inspection.
   const [W,H]=plan.size,c=createCanvas(W,H),thumb=createCanvas(448,252)
@@ -166,17 +166,17 @@ async function main(){
   save(dst('sequence.jpg'),board)
   save(dst('materials.jpg'),sides)
   for(const [i,row] of r.framing.entries()){
-    if(row.magnification>2) e.notes.add('原大复看 '+(i+1)+' '+row.subject+' 放大 '+row.magnification+' 倍')
+    if(row.magnification>2) e.notes.add('Check shot '+(i+1)+' '+row.subject+' at '+row.magnification+'x magnification.')
   }
   pass(r.alignment);ok(r.detail.ok,r.detail.issues.join(' '))
   for(const [j,id] of plan.poster.entries())save(dst(j?'end.jpg':'cover.jpg'),e.paint(c,id))
   record()
-  if(mode==='board')return console.log('预检',r.shots.length,'镜',r.notes)
+  if(mode==='board')return console.log('Preview',r.shots.length,'shots',r.notes)
   if(mode==='sample'){
     const file=dst('sample.mp4')
     await movie(plan,e,file,e.cuts.flatMap(i=>[i-1,i]))
     pass(r.sample=check(plan,e,output,file,true))
-    return console.log('压缩试切通过',e.cuts.length,'处',r.notes)
+    return console.log('The encoded preview passed at',e.cuts.length,'cuts.',r.notes)
   }
   const partial=dst('checking.mp4')
   e.letters.clear()
@@ -188,6 +188,6 @@ async function main(){
   pass(r.cuts);ok(r.decodedDetail.ok,r.decodedDetail.issues.join(' '))
   const file=dst(plan.study?'study.mp4':'film.mp4')
   fs.renameSync(partial,file)
-  console.log(file,r.decoded,'帧',W,H,e.cuts.length,'剪通过',r.notes)
+  console.log(file,r.decoded,'frames',W,H,e.cuts.length,'cuts passed.',r.notes)
 }
 main().catch(e=>{console.error('arc-cut',e.message);process.exitCode=1})

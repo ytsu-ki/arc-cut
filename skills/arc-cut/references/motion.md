@@ -1,24 +1,26 @@
-# 动作从哪里来
+# Designing motion
 
-先不用效果名。哪一处先变，哪一处稍后反应，下一剪接走什么？抽掉中间两镜若只少两种配色，先改设计。允许极短的静帧，避免每张照片都缓推、扫光或绕弧转。
+Describe the action before naming an effect. What changes first? What reacts a moment later? What continues across the cut? Remove two shots in the middle. If all you lose is two colors, rethink the sequence. Brief stills work well. Avoid repeating the same push, sweep of light or rotation in every shot.
 
-## 逐镜选择
+## Choose how to make each shot
 
-- **实拍**　保留真实轮廓、光向和估量大小的线索。哪几处能认出物体，哪几处让人误认，逐镜决定。
-- **转译**　找前后两镜具体的对应关系。上一镜的细节可以在下一镜变成空间关系、制作痕迹或受力条件。别把每种质地都做成同一个平滑弧面。
-- **重建**　结构、光学、印刷或动力学按本片写。先解决截面、遮挡、接触和材质，再上色。不改可核验的外形、字样或功能。做风格化图像时也要让媒介自身的制作方式可见。
+- **Photo.** Keep the real outline, the direction of the light and a clue to scale. Decide when the viewer should recognize the subject and when it should be easy to mistake it for something else.
+- **Composite.** Find a specific link between shots. The spacing of marks in one shot might determine the spacing of openings in the next. Give each material its own profile and texture.
+- **Reconstruction.** Model the cross section, occlusion and points of contact before adding color. Choose the optics, printing process or physics for this film. Preserve identifiable shapes, markings and functions. A stylized image should still show how someone made it.
 
-## 动画落在材料里
+## Make the material respond
 
-1. **从原图取依据。** 挑出能改变动作的一处差异，如凹槽、薄厚、透光或断口。沿物体坐标取样。让差异决定哪里先动、光在哪里散掉或边界在哪里停。把原图临时换成均色，若变化的细节照旧，原照可能只是在垫底。纯重建则看结构如何决定局部响应。
-2. **分开物体与环境。** 纹理跟材料，光源留在环境，反射随法线与视角变化。先保留原照的暗部、磨损、虚实，再局部改变。机械结构可以精确，避免复制同一块高光和缺口。不要给所有东西加一圈亮边、均匀倒角或全屏噪点。
-3. **接力。** 用同一个 run 的 phase 或 seconds 传递一件正在发生的事。下一种材料按自己的阻力、光泽或附着方式响应。让人看到后果。可以延续视点、工艺或空间关系，无需让某个物体飞过各镜。
-4. **去颗粒查质感。** 看 surface 的同一局部起、中、末三格。比较受力处和未受影响处。若只见色带匀速擦过、边缘像矢量贴片，先改局部响应或换实拍。别用随机抖动、脏点或锐化盖住它。小图再看运动是否读得出。
+1. Find a groove, thin spot, translucent patch or break in the original photo. Sample it in coordinates that move with the object. Let it determine where motion starts, where light scatters or where a change stops. Replace the photo with a flat color for a test. If the movement keeps every detail, the image may contribute little. For a reconstruction, check which part of the geometry drives the response.
+2. Move texture with the object. Keep light sources in the room. Change reflections with the viewing angle and the local slope. Preserve the original shadows, wear and focus. Even a precisely machined part has different reflections and nicks along its edge. Avoid identical bevels, bright outlines and noise over the whole frame.
+3. Share `phase` or `seconds` across a continuous `run`. Let the next material respond according to its resistance, gloss or adhesion. Show the result. A viewpoint, process or spatial relationship can continue across cuts without a moving prop.
+4. Inspect the same detail at the start, middle and end of each row in `surface-*.jpg`. The renderer omits its final grain in these crops. Compare the point of contact with an untouched area. If a band of color slides past at a uniform speed or the edge looks pasted on, change the local response or use a photo. Jitter, specks and sharpening will leave the problem visible. Check that the motion still reads at thumbnail size.
 
-## 整镜守弧
+## Keep the arc in place
 
-- 遮住中央，靠两肩还能认出同一条向下展开的边吗？中心合上、肩线消失也算断。成排圆点的外沿不足以接住弧时，另找实物边。
-- 观看距离在单镜内保持稳定。需要变尺度，硬切另一个已配准的世界。要认出主体，优先多露一处辨识细节。别在相邻几镜反复近、远、近。别用相同的进出缓动做呼吸。
-- 断处先用 crop 调高度，再调宽度合两肩。仍不行让照片只供细节。不要贴线、拉扁物体、整屏模糊或拿字遮断口。
+Cover the center. Do the two sides still suggest the same edge descending away from the peak? A match at the center fails if the sides disappear. If a row of dots cannot define the curve, find a continuous physical edge.
 
-原速看整体，再放大最弱处。技术通过与审美判断分开记录。只修弱处，不默认开多轮盲测。
+Keep the viewing distance steady within a shot. Change scale with a hard cut to another aligned subject. Show a distinguishing detail when the viewer needs to recognize an object. Avoid repeated zoom reversals and identical easing on every shot.
+
+Fix the height with `crop`, then adjust the width to match both sides. If the edge still misses, use the image for detail only. Avoid drawing a guide line into the film, flattening an object, blurring the whole frame or hiding a bad join behind text.
+
+Watch the whole film at normal speed. Inspect the weakest area at full size. Record technical results separately from your visual judgment. Revise the weak shots. Run another blind test only on request.

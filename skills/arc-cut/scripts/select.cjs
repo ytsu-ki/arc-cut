@@ -37,7 +37,7 @@ module.exports=function(p,tmp,out){
  const frames=[...new Set([...mids,...first,p.cover,last,...p.shots.filter(q=>q.kind!=='photo'&&q.start<p.stop).flatMap(q=>[q.start,q.stop-1])])].sort((a,b)=>a-b)
  fs.writeFileSync(path.join(tmp,'queue'),frames.map(f=>p.plates.get(f)).join('\n')+'\n')
  const {status,stdout,stderr}=cp.spawnSync('./plate',[String(W)],{cwd:tmp,maxBuffer:N*(frames.length+1)})
- ok(status===0&&stdout.length===N*frames.length,'无字取样失败 '+String(stderr))
+ ok(status===0&&stdout.length===N*frames.length,'Could not sample the frames without text. '+String(stderr))
  const images=new Map(frames.map((f,i)=>{
   const b=stdout.subarray(i*N,i*N+N)
   return [f,{b,...describe(b,p.sag)}]
@@ -47,12 +47,12 @@ module.exports=function(p,tmp,out){
  const quiet={first:get(0).quiet}
  if(p.end!==undefined){
   quiet.title=get(last).quiet
-  if(quiet.first<.52)p.notes.push('首帧大面积细节密集，缩小看第一眼能否只读到一条弧')
-  if(quiet.title<.65)p.notes.push('片名周围视觉信息多，考虑减掉与署名争抢的主体或亮斑')
+  if(quiet.first<.52)p.notes.push('The opening frame is busy. Check whether the arc stands out in a thumbnail.')
+  if(quiet.title<.65)p.notes.push('Details compete with the title. Remove a second subject or a bright spot.')
  }
  const surface=require('./surface.cjs')
  const competing=p.end!==undefined?surface.title(get(last).b):null
- if(competing?.contrast>13)p.notes.push('去字落版仍有强细节，检查名字是否让位给画框、图案或亮斑')
+ if(competing?.contrast>13)p.notes.push('The closing frame still has strong detail without the title. Check for distracting borders, patterns or highlights.')
  const mark=p.cover
  const same=f=>p.end!==undefined&&(f>=p.stop||gap(f,last)<13)
  const clean=mids.filter(f=>!same(f)&&f<p.stop)
@@ -60,8 +60,8 @@ module.exports=function(p,tmp,out){
  const score=f=>Math.min(gap(f,last),gap(f,0),80)*.29+Math.min(get(f).detail,15)+Math.min(gap(f,last),45)*.22
  if(same(mark)&&clean.length){
   p.cover=clean.sort((a,b)=>score(b)-score(a))[0]
-  p.notes.push('原选 F'+mark+' 在片尾或构图近似，改取 F'+p.cover+'。看 gallery，必要时指定更好的一帧')
- }else if(same(mark))p.notes.push('缺不同于落版的封面，请重选正文构图')
+  p.notes.push('Cover F'+mark+' falls in the ending or resembles it. Switched to F'+p.cover+'. Check the gallery and override if needed.')
+ }else if(same(mark))p.notes.push('Choose a cover from the main sequence that differs from the closing title.')
  p.clean=p.plates.get(p.cover)
  // Repeated ground and silhouette are also a cue: a tapering stroke can masquerade as several materials.
  const alike=(a,b)=>{
@@ -79,7 +79,7 @@ module.exports=function(p,tmp,out){
    else repeated.push([i-1,i+1])
   }
  }
- for(const [a,b] of repeated)p.notes.push('第 '+a+'–'+b+' 镜明暗构图相近，遮字检查能否看出触感和尺度跳变')
+ for(const [a,b] of repeated)p.notes.push('Shots '+a+' to '+b+' have similar lighting and framing. Hide the text and check the change in texture and scale.')
  const early=first.map(f=>round(gap(0,f)))
 
  const frame=createCanvas(W,H),g=frame.getContext('2d'),im=g.createImageData(W,H)

@@ -45,7 +45,7 @@ function proof(p,tmp,out,get,mids){
   const part=rows.slice(k,k+8),queue=part.flatMap(r=>r.frames.map(f=>p.plates.get(f)+' '+r.x))
   fs.writeFileSync(path.join(tmp,'queue'),queue.join('\n')+'\n')
   const {status,stdout,stderr}=cp.spawnSync('./plate',['384','crop'],{cwd:tmp,maxBuffer:N*(queue.length+1)})
-  ok(status===0&&stdout.length===N*queue.length,'材质局部取样失败 '+String(stderr))
+  ok(status===0&&stdout.length===N*queue.length,'Could not sample the material detail. '+String(stderr))
   const im=sheet.createImageData(W,H)
   sheet.fillStyle='#171615';sheet.fillRect(0,0,1164,8*244)
   sheet.fillStyle='#e5e2dc'

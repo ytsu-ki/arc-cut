@@ -13,7 +13,7 @@ module.exports=async function review(p,movie,out){
  while(Array.isArray(terms))terms=group(terms)
  const filter=checks.length===ids.length?'1':terms
  const {status,stdout:raw,stderr}=cp.spawnSync('ffmpeg',['-nostdin','-v','error','-xerror','-i',movie,'-vf','select='+filter+',scale=512:288:in_color_matrix=bt709:flags=area','-fps_mode','passthrough','-pix_fmt','rgba','-f','rawvideo','-'],{maxBuffer:size*checks.length+65536})
- ok(!status&&raw.length===size*checks.length,String(stderr)||'检查帧解码失败')
+ ok(!status&&raw.length===size*checks.length,String(stderr)||'Could not decode the review frames.')
  const c=createCanvas(w,h),g=c.getContext('2d')
  function frame(f){
   const start=checks.indexOf(f)*size,b=raw.subarray(start,start+size)
@@ -92,7 +92,7 @@ module.exports=async function review(p,movie,out){
   // Inliers on only one side cannot certify the arch. Score each section of the seam.
   const zones=[[0,6],[6,11],[11,17]].map(([l,r])=>left.hits.slice(l,r).filter((v,j)=>
     v!==null&&right.hits[l+j]!==null&&Math.abs(v-right.hits[l+j])<=.017).length)
-  const missing=['左肩','弧顶','右肩'].filter((_,i)=>!zones[i])
+  const missing=['left side','peak','right side'].filter((_,i)=>!zones[i])
   const flanks=[Math.max(shots[i-1].start,f-2),Math.min(shots[i].stop-1,f+1)]
   const adjacent=flanks.map(v=>evidence(v).hits.filter(y=>y!==null).length)
   const blink=Math.min(...adjacent)<6&&gaps.length>=11
@@ -101,8 +101,8 @@ module.exports=async function review(p,movie,out){
   const review=lost||missing.length>0||gaps.length<11||median>.015||
     [left,right].some(a=>a.coverage<.56||a.contrastRatio<1.2)
   const rank=f>=p.stop?'title':lost?'repair':review?'inspect':'aligned'
-  const reason=blink?'相邻帧边缘丢失':missing.length?'未接住'+missing.join('、'):gaps.length<7?'共同边缘短':median>.017?'两边高度跳变':'纹理强或轮廓弱'
-  if(rank==='repair')p.notes.push('优先看 F'+(f-1)+'→'+f+' '+reason+'，左/顶/右 '+zones.join('/'))
+  const reason=blink?'edge missing in a nearby frame':missing.length?'no match at the '+missing.join(', '):gaps.length<7?'short shared edge':median>.017?'jump in edge height':'strong texture or weak outline'
+  if(rank==='repair')p.notes.push('Review F'+(f-1)+' to F'+f+' '+reason+'. Left/peak/right '+zones.join('/'))
   cuts.push({f,left,right,matched:gaps.length,medianGapH:median,zones,adjacent,rank,review})
   if(j===11||i===shots.length-1)page.save('cuts-'+(1+Math.floor((i-1)/12)))
  }

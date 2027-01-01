@@ -12,12 +12,12 @@ function lettering(plan,engine){
   if(measured.has(text))return measured.get(text)
   const asian=/[\u3000-\u9fff]/.test(text)
   const font=[plan.font,...(asian?['Songti SC','STSong','Noto Serif CJK SC','PingFang SC','Hiragino Sans GB']:['Baskerville','Georgia','Times New Roman','DejaVu Serif'])].find(s=>s&&GlobalFonts.has(s))
-  ok(font,'缺少对应字体，请先用 fonts 检查字库')
+  ok(font,'The font is unavailable. Run fonts to list installed families.')
   const face='400 136px "'+font+'"'
   const g=createCanvas(8,8).getContext('2d')
   g.font=face;g.textBaseline='alphabetic'
   const m=g.measureText(text),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent
-  ok(w>0&&h>0,'字体度量异常')
+  ok(w>0&&h>0,'The font returned invalid dimensions.')
   const o={face,w,h,left:m.actualBoundingBoxLeft,desc:m.actualBoundingBoxDescent,font}
   measured.set(text,o);return o
  }
@@ -28,7 +28,7 @@ function lettering(plan,engine){
    const maxWidth=(.249*9/16)*m.w/m.h
    return .126+(maxWidth-.126)/(.54*u+.46*u*u)
  }))
- if(endWidth<.215)engine.notes.add('意群太窄会限制整句的放大，请换分组')
+ if(endWidth<.215)engine.notes.add('This phrase limits how much the text can grow. Regroup the words.')
  const end=Math.max(.215,endWidth)
  const lh=engine.guide.apexY-plan.gap
  return function draw(g,i,s,w,h){
@@ -53,7 +53,7 @@ function lettering(plan,engine){
   const m=measure(text),z=Math.min(width*w/m.w,maxH*h/m.h)
   const l=Math.round(.5*w-m.w*z*.5),b=Math.round(final?.471*h+m.h*z*.5:base*h)
   const bw=Math.ceil(m.w*z),bh=Math.ceil(m.h*z)
-  ok(b<h&&b-bh>=0&&l>=0&&l+bw<=w,'字形越界')
+  ok(b<h&&b-bh>=0&&l>=0&&l+bw<=w,'The lettering extends beyond the frame.')
   if(!s.read){
     const data=g.getImageData(l,b-bh,bw,bh).data,samples=[]
     for(let j=0;j<data.length;j+=12)samples.push(.2126*lin[data[j]]+.7152*lin[data[j+1]]+.0722*lin[data[j+2]])
@@ -62,7 +62,7 @@ function lettering(plan,engine){
     const dark=(L+.05)/.057,light=.98/(.05+H)
     const white=final||s.ink==='light'||(!s.ink&&light>=dark)
     s.read={text,font:m.font,ink:white?'light':'dark',contrast:round(white?light:dark)}
-    if(s.read.contrast<3)engine.notes.add('字底明暗混杂，请复核或换镜 '+s.subject)
+    if(s.read.contrast<3)engine.notes.add('The background varies behind the type. Check the contrast or replace the shot for '+s.subject)
   }
   const color=s.read.text===text?s.read.ink:'light'
   g.save();g.globalAlpha=alpha;g.fillStyle=color==='light'?'#faf7ef':'#1b1918'

@@ -1,16 +1,16 @@
 ---
 name: arc-cut
-description: "专做 Claude Opus 5.5 发布片风格的照片短片。围绕同一条上凸弧连续硬切，含取景补镜、材质动画、跨镜排字、独立封面和落版。"
+description: "Make short films from photos or a subject using the curved match cuts of the Claude Opus 5.5 launch film. Keep one arc in place as objects change. Animate each shot, set text across cuts and deliver a separate cover and closing title."
 ---
 
-# 弧剪 · Arc Cut
+# arc-cut
 
-用户给几张带弧的照片就能开始。只有题材时自己找公开可用的实拍，保留来源和署名。默认静音横版。已有文字、禁用项照办。选片、创意、运行和验片由你完成，不给用户表单或技术作业。
+Start with a few photos that show a curve. If the user gives only a subject, find real photographs available for reuse and record their sources and credits. Default to a silent widescreen film. Respect supplied text and exclusions. Handle the edit, code, rendering and review yourself. Keep the user's originals intact.
 
-1. 按[出片](references/render.md)看全册，找实物边。按[导演判断](references/directing.md)先剪反差最大的一对。锁定弧顶和两肩，让人一剪之间改变对材质和大小的判断。按缺口补图。
-2. 找一个只属于这组照片的发现。开头只留一个视觉重心，正文把发现做完，署名时让画面退下来。封面独立选。
-3. 按[逐镜设计](references/motion.md)写本次剪辑表和专属代码。**剪点和镜内全程守弧。** 换物靠硬切，动画改变材料本身。别拉出全景再推回来。
-4. 先跑 pace，正文按参考片五秒约十五段试剪，文字跨镜读。看 gallery 换物、surface 无颗粒局部、flow 镜内、joins 接缝和 edges 首尾。修最弱处，原速复看。
-5. 整片交视频、无字封面和可读落版。只要试片就按约定时长。简述实拍与补画、最弱处和代拟文案。保留原图。缺不可替代的真实主体才说明要补拍什么。
+1. Follow the [rendering guide](references/render.md) to inspect the whole album. Find a real edge. Use the [editing guide](references/directing.md) to choose a pair that changes the viewer's sense of scale and material in a single cut. Align the top of the arc and both sides. Fill gaps in the album as needed.
+2. Find a connection specific to these photos. Give the opening one focal point. Show the result before the title appears. Reduce detail behind the title. Choose the cover separately.
+3. Write a shot list and [animation code](references/motion.md) for this film. Keep the arc in place throughout each shot and across every cut. Use hard cuts to change objects. Animate how each material responds. Avoid zooming out and back in to recover the arc.
+4. Run `pace` first. Try about 15 shot fragments in five seconds of the main sequence. Keep each phrase on screen across several cuts. Inspect the contact sheets for changes of material, motion without added grain, drift, cut alignment and the opening and closing frames. Fix the weakest passage and watch at normal speed.
+5. Deliver the film, a cover without text and a legible still of the closing title. For a preview, deliver the requested duration. Identify any composites and proposed copy. Mention the weakest shot. Ask for a new photo only if the film needs a specific subject that the available images cannot show.
 
-参考片只用来理解剪法。不借用旧工程素材、整段动效、配乐或参考品牌。不默认开盲测或改本 Skill。
+Use the reference film to study its editing. Leave out its branding and soundtrack. Do not reuse assets or animation sequences from earlier projects. Run blind tests or modify this skill only on request.

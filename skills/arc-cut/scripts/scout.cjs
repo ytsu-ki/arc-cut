@@ -122,8 +122,8 @@ function scan(im,A,h,top){
 }
 module.exports=async function scout(dir,out,files,ratio='1.25',sag='.075',apex='.43'){
   const A=+ratio,h=+sag,Y=+apex,W=600,H=Math.round(W/A)
-  ok(A>=.5&&A<=2.2&&Y>.12&&Y<.76&&h>=.035&&h<=.18&&h*A>.037&&Y+h*A<.94,'参数为宽高比、弧高/画宽、弧顶/画高。检查弧度和余量')
-  ok(files.length&&files.length<=80&&!fs.existsSync(out),'需要 1–80 张照片与未用过的新目录')
+  ok(A>=.5&&A<=2.2&&Y>.12&&Y<.76&&h>=.035&&h<=.18&&h*A>.037&&Y+h*A<.94,'Check the aspect ratio, arc height relative to frame width and peak position relative to frame height.')
+  ok(files.length&&files.length<=80&&!fs.existsSync(out),'Supply 1 to 80 photos and a new output directory.')
   const points=Array.from({length:17},(_,i)=>[W*(.12+.76*i/16),H*Y+W*h*((i-8)/8)**2])
   const guide=shape(points,W,H),target=points.map(([x,y])=>[round(x/W),round(y/H)])
   const pool=[],fail=[],c=createCanvas(W,H),g=c.getContext('2d')
@@ -190,5 +190,5 @@ module.exports=async function scout(dir,out,files,ratio='1.25',sag='.075',apex='
   }
   const n=new Set(candidates.map(o=>o.file)).size
   fs.writeFileSync(path.join(out,'pool.json'),JSON.stringify({ratio:A,target,candidates,fail},null,2))
-  console.log(files.length+' 张中找到 '+n+' 张，'+candidates.length+' 个待复核局部。先看原图，排除误报。'+(fail.length?' 未解码 '+fail.join(' '):''))
+  console.log(files.length+' photos scanned, '+n+' with possible arcs. Review '+candidates.length+' crops against the originals.'+(fail.length?' Could not decode '+fail.join(' '):''))
 }
